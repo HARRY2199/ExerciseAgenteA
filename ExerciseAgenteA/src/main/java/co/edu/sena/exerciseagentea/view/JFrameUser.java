@@ -48,7 +48,7 @@ public class JFrameUser extends javax.swing.JFrame {
         jTableUser.setModel(model);
         model.addColumn("Id");
         model.addColumn("Documento");
-        model.addColumn("nombre");
+        model.addColumn("Nombre");
         model.addColumn("Estado");
         String[] rows = new String[4];
     
@@ -128,8 +128,7 @@ public class JFrameUser extends javax.swing.JFrame {
         jLabelStatus.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabelStatus.setText("Estado :");
 
-        jComboBoxEstate.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "OCUPADO", "DISPONIBLE", " " }));
-        jComboBoxEstate.addActionListener(this::jComboBoxEstateActionPerformed);
+        jComboBoxEstate.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ACTIVO", "INACTIVO" }));
 
         jButtonRegister.setText("Registrar");
         jButtonRegister.addActionListener(this::jButtonRegisterActionPerformed);
@@ -148,6 +147,7 @@ public class JFrameUser extends javax.swing.JFrame {
         jLabelId.setText("Id: ");
 
         jTextFieldId.setEditable(false);
+        jTextFieldId.addActionListener(this::jTextFieldIdActionPerformed);
 
         jLabelDocument.setText("Documento: ");
 
@@ -375,13 +375,13 @@ public class JFrameUser extends javax.swing.JFrame {
             user.setStatus(jComboBoxEstate.getSelectedItem().toString());
             user.setRole((Role)jComboBoxRole.getSelectedItem());
            
-            
+            userController.insert(user);
             MessageUtils.getInstance().showInfo("El registro fue creado Exitosamente");
             clear();
             fillTable();
             
         } catch (NumberFormatException ex) {
-            MessageUtils.getInstance().showError("El Número del galpon debe tener solo números");
+            MessageUtils.getInstance().showError("El id  debe tener solo números");
         }
          catch (Exception ex) {
             MessageUtils.getInstance().showError(ex.getMessage());
@@ -456,9 +456,9 @@ public class JFrameUser extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextFieldDocumentActionPerformed
 
-    private void jComboBoxEstateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxEstateActionPerformed
+    private void jTextFieldIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldIdActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBoxEstateActionPerformed
+    }//GEN-LAST:event_jTextFieldIdActionPerformed
     
     public void clear()
     {

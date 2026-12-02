@@ -47,7 +47,7 @@ public class DBUser extends DBConnection{
     {
         try {
             connect();            
-            String sql = "update user set document = ? fullName = ? , email = ? , password = ? , " + " status = ? , role_id =? where id = ?";
+            String sql = "update user set document = ?, fullName = ? , email = ? , password = ? , " + " status = ? , role_id =? where id = ?";
             PreparedStatement ps = connection.prepareStatement(sql);
             int position = 0;
             ps.setLong(++position, user.getDocument());
