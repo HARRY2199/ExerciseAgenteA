@@ -12,15 +12,15 @@ package co.edu.sena.exerciseagentea.model;
 public class Shed {
     private int id;
     private int number;
-    private String state;
+    private String status;
     
     public Shed() {
     }
 
-    public Shed(int id, int number, String state) {
+    public Shed(int id, int number, String status) {
         this.id = id;
         this.number = number;
-        this.state = state;
+        this.status = status;
     }
     
     public int getId() {
@@ -39,16 +39,16 @@ public class Shed {
         this.number = number;
     }
 
-    public String getState() {
-        return state;
+    public String getStatus() {
+        return status;
     }
 
-    public void setState(String state) {
-        this.state = state;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @Override
     public String toString() {
-        return   id + " - " + state;
+        return   id + " - " + status;
     }
 }

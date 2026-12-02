@@ -6,7 +6,6 @@ package co.edu.sena.exerciseagentea.db;
 
 import static co.edu.sena.exerciseagentea.db.DBConnection.connection;
 import static co.edu.sena.exerciseagentea.db.DBConnection.statement;
-import co.edu.sena.exerciseagentea.model.Line;
 import co.edu.sena.exerciseagentea.model.Shed;
 import co.edu.sena.exerciseagentea.view.utils.MessageUtils;
 import java.sql.PreparedStatement;
@@ -25,10 +24,10 @@ public class DBShed extends DBConnection{
     {
         try {
             connect();            
-            String sql = "insert into shed(name, status) values (?,?)";
+            String sql = "insert into shed(number, status) values (?,?)";
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setInt(1, shed.getNumber());
-            ps.setString(2, shed.getState());
+            ps.setString(2, shed.getStatus());
             ps.executeUpdate();
             ps.close();            
         } catch (SQLException e) {
@@ -46,7 +45,7 @@ public class DBShed extends DBConnection{
             String sql = "update shed set number = ? status = ? where id = ?";
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setInt(1, shed.getNumber());
-            ps.setString(1, shed.getState());
+            ps.setString(1, shed.getStatus());
             ps.setInt(3, shed.getId());
             ps.executeUpdate();
             ps.close();            
@@ -76,7 +75,7 @@ public class DBShed extends DBConnection{
         }
     }
          public List<Shed> findAll()
-    {
+        {
         List<Shed> result = new ArrayList<>();
         try {
             connect();
@@ -86,7 +85,9 @@ public class DBShed extends DBConnection{
             
             while(resultSet.next())
             {
-                Shed shed = new Shed(resultSet.getInt("id"), resultSet.getInt("number"),resultSet.getString("status"));
+                Shed shed = new Shed(resultSet.getInt("id"), resultSet.getInt("number"),
+                                resultSet.getString("status"));
+               
                 result.add(shed);
             }
             
@@ -103,7 +104,7 @@ public class DBShed extends DBConnection{
         return result;
     }
           public Shed find(int id)
-    {
+           {
         Shed shed = null;
         try {
             connect();

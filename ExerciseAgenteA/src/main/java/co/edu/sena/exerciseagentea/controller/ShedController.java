@@ -4,7 +4,6 @@
  */
 package co.edu.sena.exerciseagentea.controller;
 
-import co.edu.sena.exerciseagentea.data.DataStore;
 import co.edu.sena.exerciseagentea.db.DBShed;
 import co.edu.sena.exerciseagentea.model.Shed;
 
@@ -36,7 +35,7 @@ public  class ShedController implements IShedController{
             throw new Exception("El Número es obligatorio");
             
         }
-        if(" ".equals(shed.getState()))
+        if(" ".equals(shed.getStatus()))
         {
             throw new Exception("El estado es obligatorio");
         }
@@ -56,7 +55,7 @@ public  class ShedController implements IShedController{
             throw new Exception("El Número es obligatorio");
             
         }
-        if(" ".equals(shed.getState()))
+        if(" ".equals(shed.getStatus()))
         {
             throw new Exception("El estado es obligatorio");
         }
