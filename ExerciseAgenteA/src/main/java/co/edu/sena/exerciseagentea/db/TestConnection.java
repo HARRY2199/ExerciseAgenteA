@@ -6,17 +6,17 @@ package co.edu.sena.exerciseagentea.db;
 
 /**
  * Fecha:25/11/2026
- * @author H.Suarez
- * Objetivo: clase para probar conexion a base de datos
+ *
+ * @author H.Suarez Objetivo: clase para probar conexion a base de datos
  */
 public class TestConnection {
+
     public static void main(String[] args) {
-        
-       DBConnection  dbc = new DBConnection();
-       dbc.connect();
-       dbc.disconnect();
-               
-       
+
+        DBConnection dbc = new DBConnection();
+        dbc.connect();
+        dbc.disconnect();
+
     }
-    
+
 }

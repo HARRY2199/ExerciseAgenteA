@@ -31,7 +31,7 @@ public class DBShed extends DBConnection{
             ps.executeUpdate();
             ps.close();            
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al insertar la línea " + e.getMessage());
+            MessageUtils.getInstance().showError("Error al insertar el galpón " + e.getMessage());
         }
         finally
         {
@@ -42,7 +42,7 @@ public class DBShed extends DBConnection{
     {
         try {
             connect();            
-            String sql = "update shed set number = ? status = ? where id = ?";
+            String sql = "update shed set number = ?, status = ? where id = ?";
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setInt(1, shed.getNumber());
             ps.setString(1, shed.getStatus());
@@ -50,7 +50,7 @@ public class DBShed extends DBConnection{
             ps.executeUpdate();
             ps.close();            
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al modificar la línea " + e.getMessage());
+            MessageUtils.getInstance().showError("Error al modificar el galón" + e.getMessage());
         }
         finally
         {
@@ -94,7 +94,7 @@ public class DBShed extends DBConnection{
             resultSet.close();
             
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar las líneas " + e.getMessage());
+            MessageUtils.getInstance().showError("Error al consultar los galpónes " + e.getMessage());
         }
         finally
         {

@@ -6,7 +6,6 @@ package co.edu.sena.exerciseagentea.db;
 
 import static co.edu.sena.exerciseagentea.db.DBConnection.connection;
 import static co.edu.sena.exerciseagentea.db.DBConnection.statement;
-import co.edu.sena.exerciseagentea.model.Line;
 import co.edu.sena.exerciseagentea.model.Role;
 import co.edu.sena.exerciseagentea.view.utils.MessageUtils;
 import java.sql.PreparedStatement;
