@@ -56,7 +56,7 @@ public class JFrameUser extends javax.swing.JFrame {
             for (User s : userController.findAll()){
                 rows[0] = String.valueOf(s.getId());
                 rows[1] = String.valueOf(s.getDocument());
-                rows[2] = s.getFullName();
+                rows[2] = s.getFullname();
                 rows[3] = s.getStatus();
                 model.addRow(rows);
                 
@@ -370,10 +370,10 @@ public class JFrameUser extends javax.swing.JFrame {
             User user = new User();
             user.setDocument(Long.parseLong(jTextFieldDocument.getText()));
             user.setEmail(jTextFieldEmail.getText());
-            user.setFullName(jTextFieldFullName.getText());
+            user.setFullname(jTextFieldFullName.getText());
             user.setPassword(String.valueOf(jPasswordField1.getPassword()));
             user.setStatus(jComboBoxEstate.getSelectedItem().toString());
-            user.setRole((Role)jComboBoxRole.getSelectedItem());
+            user.setRoleId((Role)jComboBoxRole.getSelectedItem());
            
             userController.insert(user);
             MessageUtils.getInstance().showInfo("El registro fue creado Exitosamente");
@@ -395,10 +395,10 @@ public class JFrameUser extends javax.swing.JFrame {
             user.setId(Integer.parseInt(jTextFieldId.getText()));
             user.setDocument(Long.parseLong(jTextFieldDocument.getText()));
             user.setEmail(jTextFieldEmail.getText());
-            user.setFullName(jTextFieldFullName.getText());
+            user.setFullname(jTextFieldFullName.getText());
             user.setPassword(String.valueOf(jPasswordField1.getPassword()));
             user.setStatus(jComboBoxEstate.getSelectedItem().toString());
-            user.setRole((Role)jComboBoxRole.getSelectedItem());
+            user.setRoleId((Role)jComboBoxRole.getSelectedItem());
             
             
             userController.update(user);
@@ -442,8 +442,8 @@ public class JFrameUser extends javax.swing.JFrame {
                 jTextFieldId.setText(String.valueOf(idSelected));
                 jTextFieldDocument.setText(String.valueOf(user.getDocument()));
                 jTextFieldEmail.setText(user.getEmail());
-                jTextFieldFullName.setText(user.getFullName());
-                jComboBoxRole.setSelectedItem(user.getRole().getId());
+                jTextFieldFullName.setText(user.getFullname());
+                jComboBoxRole.setSelectedItem(user.getRoleId().getId());
                 jComboBoxEstate.setSelectedItem(user.getStatus());
             } catch (Exception ex) {
                 MessageUtils.getInstance().showError(ex.getMessage());
