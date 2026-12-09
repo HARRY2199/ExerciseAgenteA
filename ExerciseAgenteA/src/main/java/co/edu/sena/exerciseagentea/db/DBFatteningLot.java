@@ -7,7 +7,7 @@ package co.edu.sena.exerciseagentea.db;
 import co.edu.sena.exerciseagentea.model.FatteningLot;
 import co.edu.sena.exerciseagentea.model.Line;
 import co.edu.sena.exerciseagentea.model.Shed;
-import co.edu.sena.exerciseagentea.utils.MessageUtils;
+import co.edu.sena.exerciseagentea.view.utils.MessageUtils;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * Fecha: 03/12/2026
- * @author afescobar
+ * @author H.Suarez
  * Objetivo: clase para conexion a tabla fattening_lot
  */
 public class DBFatteningLot extends DBConnection{
@@ -34,8 +34,8 @@ public class DBFatteningLot extends DBConnection{
             ps.setInt(++position, fatteningLot.getInitialNumber());
             ps.setInt(++position, fatteningLot.getFinalNumber());
             ps.setDouble(++position, fatteningLot.getInitialWeight());
-            ps.setInt(++position, fatteningLot.getLine().getId());
-            ps.setInt(++position, fatteningLot.getShed().getId());
+            ps.setInt(++position, fatteningLot.getLineId().getId());
+            ps.setInt(++position, fatteningLot.getShedId().getId());
             ps.executeUpdate();
             ps.close();            
         } catch (SQLException e) {
@@ -62,8 +62,8 @@ public class DBFatteningLot extends DBConnection{
             ps.setInt(++position, fatteningLot.getInitialNumber());
             ps.setInt(++position, fatteningLot.getFinalNumber());
             ps.setDouble(++position, fatteningLot.getInitialWeight());
-            ps.setInt(++position, fatteningLot.getLine().getId());
-            ps.setInt(++position, fatteningLot.getShed().getId());     
+            ps.setInt(++position, fatteningLot.getLineId().getId());
+            ps.setInt(++position, fatteningLot.getShedId().getId());     
             ps.setInt(++position, fatteningLot.getId());      
             ps.executeUpdate();
             ps.close();            
@@ -118,8 +118,8 @@ public class DBFatteningLot extends DBConnection{
                 fatteningLot.setFinalNumber(resultSet.getInt("final_number")); 
                 fatteningLot.setInitialNumber(resultSet.getInt("initial_number")); 
                 fatteningLot.setInitialWeight(resultSet.getDouble("initial_weight")); 
-                fatteningLot.setLine(line);
-                fatteningLot.setShed(shed);
+                fatteningLot.setLineId(line);
+                fatteningLot.setShedId(shed);
                 result.add(fatteningLot);
             }
             
@@ -162,8 +162,8 @@ public class DBFatteningLot extends DBConnection{
                 fatteningLot.setFinalNumber(resultSet.getInt("final_number")); 
                 fatteningLot.setInitialNumber(resultSet.getInt("initial_number")); 
                 fatteningLot.setInitialWeight(resultSet.getDouble("initial_weight")); 
-                fatteningLot.setLine(line);
-                fatteningLot.setShed(shed);              
+                fatteningLot.setLineId(line);
+                fatteningLot.setShedId(shed);              
             }
             
             resultSet.close();

@@ -8,7 +8,7 @@ import co.edu.sena.exerciseagentea.model.FatteningLot;
 import java.util.List;
 
 /**
- * Fecha: 3/12/2026
+ * Fecha: 06/12/2026
  * @author H.Suarez
  * Objetivo: funciones lote de engorde
  */

@@ -10,8 +10,8 @@ import java.util.List;
 
 
 /**
- * Fecha: 03/12/2026
- * @author afescobarv
+ * Fecha: 06/12/2026
+ * @author H.Suarez
  * Objetivo: controlador lote de engorde
  */
 public class FatteningLotController implements IFatteningLotController {
@@ -59,12 +59,12 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El peso inicial es obligatorio");
         }        
         
-        if(fatteningLot.getLine() == null)
+        if(fatteningLot.getLineId()== null)
         {
             throw new Exception("La línea es obligatoria");
         }
         
-        if(fatteningLot.getShed() == null)
+        if(fatteningLot.getShedId()== null)
         {
             throw new Exception("el galpón es obligatorio");
         }
@@ -119,12 +119,12 @@ public class FatteningLotController implements IFatteningLotController {
             throw new Exception("El peso inicial es obligatorio");
         }        
         
-        if(fatteningLot.getLine() == null)
+        if(fatteningLot.getLineId()== null)
         {
             throw new Exception("La línea es obligatoria");
         }
         
-        if(fatteningLot.getShed() == null)
+        if(fatteningLot.getShedId()== null)
         {
             throw new Exception("el galpón es obligatorio");
         }               
