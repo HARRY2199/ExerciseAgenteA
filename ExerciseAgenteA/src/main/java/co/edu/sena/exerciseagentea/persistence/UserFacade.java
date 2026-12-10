@@ -4,7 +4,6 @@
  */
 package co.edu.sena.exerciseagentea.persistence;
 
-import co.edu.sena.exerciseagentea.model.Shed;
 import co.edu.sena.exerciseagentea.model.User;
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;

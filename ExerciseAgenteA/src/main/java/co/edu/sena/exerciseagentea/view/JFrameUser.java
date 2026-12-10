@@ -74,7 +74,7 @@ public class JFrameUser extends javax.swing.JFrame {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        jPanel1 = new javax.swing.JPanel();
+        Galpones = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jLabelStatus = new javax.swing.JLabel();
@@ -100,6 +100,13 @@ public class JFrameUser extends javax.swing.JFrame {
         jPanel5 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTableUser = new javax.swing.JTable();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItemFatteningLot = new javax.swing.JMenuItem();
+        jMenuItemLine = new javax.swing.JMenuItem();
+        jMenuItemShed = new javax.swing.JMenuItem();
+        jMenuItemUser = new javax.swing.JMenuItem();
+        jMenuItemCloseSesion = new javax.swing.JMenuItem();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -118,7 +125,7 @@ public class JFrameUser extends javax.swing.JFrame {
         setTitle("Usuarios");
         setLocationByPlatform(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        Galpones.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel2.setBackground(new java.awt.Color(255, 153, 0));
         jPanel2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -321,40 +328,66 @@ public class JFrameUser extends javax.swing.JFrame {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout GalponesLayout = new javax.swing.GroupLayout(Galpones);
+        Galpones.setLayout(GalponesLayout);
+        GalponesLayout.setHorizontalGroup(
+            GalponesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(GalponesLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(GalponesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(25, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        GalponesLayout.setVerticalGroup(
+            GalponesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(GalponesLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(51, Short.MAX_VALUE))
         );
+
+        jMenu1.setBorder(null);
+        jMenu1.setText("      Menu      ");
+
+        jMenuItemFatteningLot.setText("Lote de engorde");
+        jMenuItemFatteningLot.addActionListener(this::jMenuItemFatteningLotActionPerformed);
+        jMenu1.add(jMenuItemFatteningLot);
+
+        jMenuItemLine.setText("linea");
+        jMenuItemLine.addActionListener(this::jMenuItemLineActionPerformed);
+        jMenu1.add(jMenuItemLine);
+
+        jMenuItemShed.setText("Galpón");
+        jMenuItemShed.addActionListener(this::jMenuItemShedActionPerformed);
+        jMenu1.add(jMenuItemShed);
+
+        jMenuItemUser.setText("Usuario");
+        jMenu1.add(jMenuItemUser);
+
+        jMenuItemCloseSesion.setText("Cerrar Sesión");
+        jMenuItemCloseSesion.addActionListener(this::jMenuItemCloseSesionActionPerformed);
+        jMenu1.add(jMenuItemCloseSesion);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(Galpones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(Galpones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -459,6 +492,34 @@ public class JFrameUser extends javax.swing.JFrame {
     private void jTextFieldIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldIdActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextFieldIdActionPerformed
+
+    private void jMenuItemFatteningLotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemFatteningLotActionPerformed
+         JFrameFatteningLot newFatteningLot = new JFrameFatteningLot();
+        newFatteningLot.setLocationRelativeTo(this);
+        newFatteningLot.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemFatteningLotActionPerformed
+
+    private void jMenuItemLineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemLineActionPerformed
+        JFrameLine jFrameLine = new JFrameLine();
+        jFrameLine.setLocationRelativeTo(this);
+        jFrameLine.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemLineActionPerformed
+
+    private void jMenuItemShedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemShedActionPerformed
+        JFrameShed frameShed = new JFrameShed();
+        frameShed.setLocationRelativeTo(this);
+        frameShed.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemShedActionPerformed
+
+    private void jMenuItemCloseSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemCloseSesionActionPerformed
+        JFrameLogin frameLogin = new JFrameLogin();
+        frameLogin.setLocationRelativeTo(this);
+        frameLogin.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemCloseSesionActionPerformed
     
     public void clear()
     {
@@ -471,32 +532,10 @@ public class JFrameUser extends javax.swing.JFrame {
         jButtonEliminate.setEnabled(false);
     }
     
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JFrameUser().setVisible(true));
-    }
+ 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel Galpones;
     private javax.swing.JButton jButtonClean;
     private javax.swing.JButton jButtonEliminate;
     private javax.swing.JButton jButtonModify;
@@ -511,7 +550,13 @@ public class JFrameUser extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelRole;
     private javax.swing.JLabel jLabelStatus;
     private javax.swing.JLabel jLabelTitle;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItemCloseSesion;
+    private javax.swing.JMenuItem jMenuItemFatteningLot;
+    private javax.swing.JMenuItem jMenuItemLine;
+    private javax.swing.JMenuItem jMenuItemShed;
+    private javax.swing.JMenuItem jMenuItemUser;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;

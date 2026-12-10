@@ -23,7 +23,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  * Fecha: 26/11/2026
- * @author afescobarv
+ * @author H.Suarez
  * Objetivo: vista usuario
  */
 public class JFrameFatteningLot extends javax.swing.JFrame {
@@ -113,6 +113,13 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
         jTextFieldInitialNumber = new javax.swing.JTextField();
         jLabelInitialWeight = new javax.swing.JLabel();
         jTextFieldInitialWeight = new javax.swing.JTextField();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItemFatteningLot = new javax.swing.JMenuItem();
+        jMenuItemLine = new javax.swing.JMenuItem();
+        jMenuItemShed = new javax.swing.JMenuItem();
+        jMenuItemUser = new javax.swing.JMenuItem();
+        jMenuItemCloseSesion = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Lote de engorde");
@@ -182,6 +189,32 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
         jLabelFinalNumber.setText("Número final:");
 
         jLabelInitialWeight.setText("Peso inicial:");
+
+        jMenu1.setText("Modulos");
+
+        jMenuItemFatteningLot.setText("Lote de engorde");
+        jMenuItemFatteningLot.addActionListener(this::jMenuItemFatteningLotActionPerformed);
+        jMenu1.add(jMenuItemFatteningLot);
+
+        jMenuItemLine.setText("Linea");
+        jMenuItemLine.addActionListener(this::jMenuItemLineActionPerformed);
+        jMenu1.add(jMenuItemLine);
+
+        jMenuItemShed.setText("Galpón");
+        jMenuItemShed.addActionListener(this::jMenuItemShedActionPerformed);
+        jMenu1.add(jMenuItemShed);
+
+        jMenuItemUser.setText("Usuario");
+        jMenuItemUser.addActionListener(this::jMenuItemUserActionPerformed);
+        jMenu1.add(jMenuItemUser);
+
+        jMenuItemCloseSesion.setText("Cerrar Sesión");
+        jMenuItemCloseSesion.addActionListener(this::jMenuItemCloseSesionActionPerformed);
+        jMenu1.add(jMenuItemCloseSesion);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -273,7 +306,7 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
                     .addComponent(jComboBoxLine, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelInitialWeight)
                     .addComponent(jTextFieldInitialWeight, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonInsert)
                     .addComponent(jButtonUpdate)
@@ -383,6 +416,41 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jTableLotsMouseClicked
 
+    private void jMenuItemFatteningLotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemFatteningLotActionPerformed
+        JFrameFatteningLot newFatteningLot = new JFrameFatteningLot();
+        newFatteningLot.setLocationRelativeTo(this);
+        newFatteningLot.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemFatteningLotActionPerformed
+
+    private void jMenuItemLineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemLineActionPerformed
+        JFrameLine jFrameLine = new JFrameLine();
+        jFrameLine.setLocationRelativeTo(this);
+        jFrameLine.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemLineActionPerformed
+
+    private void jMenuItemShedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemShedActionPerformed
+        JFrameShed frameShed = new JFrameShed();
+        frameShed.setLocationRelativeTo(this);
+        frameShed.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemShedActionPerformed
+
+    private void jMenuItemUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemUserActionPerformed
+        JFrameUser frameUser = new JFrameUser();
+        frameUser.setLocationRelativeTo(this);
+        frameUser.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemUserActionPerformed
+
+    private void jMenuItemCloseSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemCloseSesionActionPerformed
+        JFrameLogin frameLogin = new JFrameLogin();
+        frameLogin.setLocationRelativeTo(this);
+        frameLogin.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItemCloseSesionActionPerformed
+
     public void clear()
     {
         jTextFieldCode.setText("");
@@ -400,30 +468,7 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
         jButtonDelete.setEnabled(false);
     }
     
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new JFrameFatteningLot().setVisible(true));
-    }
+ 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.github.lgooddatepicker.components.DatePicker datePickerBirth;
@@ -443,6 +488,13 @@ public class JFrameFatteningLot extends javax.swing.JFrame {
     private javax.swing.JLabel jLabelLine;
     private javax.swing.JLabel jLabelShed;
     private javax.swing.JLabel jLabelTitle;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItemCloseSesion;
+    private javax.swing.JMenuItem jMenuItemFatteningLot;
+    private javax.swing.JMenuItem jMenuItemLine;
+    private javax.swing.JMenuItem jMenuItemShed;
+    private javax.swing.JMenuItem jMenuItemUser;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTableLots;
     private javax.swing.JTextField jTextFieldCode;

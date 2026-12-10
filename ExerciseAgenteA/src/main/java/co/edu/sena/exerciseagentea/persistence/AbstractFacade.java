@@ -11,7 +11,7 @@ import javax.persistence.criteria.CriteriaQuery;
 
 /**
  *
- * @author sena
+ * @author H.Suarez
  */
 public abstract class AbstractFacade<T> {
 

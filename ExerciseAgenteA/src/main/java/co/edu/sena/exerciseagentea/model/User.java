@@ -19,7 +19,7 @@ import javax.persistence.Table;
 
 /**
  *
- * @author Aprendiz
+ * @author H.Suarez
  */
 @Entity
 @Table(name = "user")
